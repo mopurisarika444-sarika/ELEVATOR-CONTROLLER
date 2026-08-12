@@ -1,0 +1,193 @@
+`timescale 1ns/1ps
+
+module elevator_controller_tb;
+
+    logic clk;
+    logic reset;
+
+    logic [3:0] requested_floor;
+
+    logic emergency_stop;
+    logic overload;
+    logic door_obstruction;
+    logic safety_door_closed;
+
+    logic [3:0] current_floor;
+    logic moving_up;
+    logic moving_down;
+    logic door_open;
+    logic emergency_active;
+    logic overload_active;
+
+    logic [2:0] state;
+
+    // ------------------------------------------------------------
+    // DUT
+    // ------------------------------------------------------------
+
+    elevator_controller DUT (
+        .clk(clk),
+        .reset(reset),
+        .requested_floor(requested_floor),
+
+        .emergency_stop(emergency_stop),
+        .overload(overload),
+        .door_obstruction(door_obstruction),
+        .safety_door_closed(safety_door_closed),
+
+        .current_floor(current_floor),
+        .moving_up(moving_up),
+        .moving_down(moving_down),
+        .door_open(door_open),
+        .emergency_active(emergency_active),
+        .overload_active(overload_active),
+
+        .state(state)
+    );
+
+    // ------------------------------------------------------------
+    // Clock
+    // ------------------------------------------------------------
+
+    initial begin
+        clk = 0;
+
+        forever #5 clk = ~clk;
+    end
+
+    // ------------------------------------------------------------
+    // Monitor
+    // ------------------------------------------------------------
+
+    initial begin
+        $monitor(
+            "TIME=%0t | FLOOR=%0d | REQUEST=%0d | UP=%b | DOWN=%b | DOOR=%b | EMERGENCY=%b | OVERLOAD=%b | STATE=%0d",
+            $time,
+            current_floor,
+            requested_floor,
+            moving_up,
+            moving_down,
+            door_open,
+            emergency_active,
+            overload_active,
+            state
+        );
+    end
+
+    // ------------------------------------------------------------
+    // Test sequence
+    // ------------------------------------------------------------
+
+    initial begin
+
+        // Initial conditions
+        reset              = 1'b1;
+        requested_floor    = 4'd1;
+        emergency_stop     = 1'b0;
+        overload           = 1'b0;
+        door_obstruction   = 1'b0;
+        safety_door_closed = 1'b1;
+
+        #20;
+
+        reset = 1'b0;
+
+        // --------------------------------------------------------
+        // TEST 1
+        // Floor 1 -> Floor 5
+        // --------------------------------------------------------
+
+        $display("\nTEST 1: Requesting floor 5");
+
+        requested_floor = 4'd5;
+
+        #100;
+
+        // --------------------------------------------------------
+        // TEST 2
+        // Floor 5 -> Floor 2
+        // --------------------------------------------------------
+
+        $display("\nTEST 2: Requesting floor 2");
+
+        requested_floor = 4'd2;
+
+        #100;
+
+        // --------------------------------------------------------
+        // TEST 3
+        // Emergency stop
+        // --------------------------------------------------------
+
+        $display("\nTEST 3: Emergency stop activated");
+
+        emergency_stop = 1'b1;
+
+        #30;
+
+        emergency_stop = 1'b0;
+
+        #30;
+
+        // --------------------------------------------------------
+        // TEST 4
+        // Overload condition
+        // --------------------------------------------------------
+
+        $display("\nTEST 4: Overload condition activated");
+
+        overload = 1'b1;
+
+        #30;
+
+        overload = 1'b0;
+
+        #30;
+
+        // --------------------------------------------------------
+        // TEST 5
+        // Door obstruction
+        // --------------------------------------------------------
+
+        $display("\nTEST 5: Door obstruction detected");
+
+        requested_floor = current_floor;
+
+        #20;
+
+        door_obstruction = 1'b1;
+
+        #30;
+
+        door_obstruction = 1'b0;
+
+        #50;
+
+        // --------------------------------------------------------
+        // TEST 6
+        // Safety door interlock
+        // --------------------------------------------------------
+
+        $display("\nTEST 6: Safety door interlock");
+
+        requested_floor = 4'd8;
+
+        safety_door_closed = 1'b0;
+
+        #40;
+
+        safety_door_closed = 1'b1;
+
+        #100;
+
+        // --------------------------------------------------------
+        // End simulation
+        // --------------------------------------------------------
+
+        $display("\nAll tests completed.");
+
+        $finish;
+
+    end
+
+endmodule

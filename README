@@ -1,0 +1,83 @@
+# 10-Floor Elevator Controller
+
+## Overview
+
+This project implements a digital elevator controller for a 10-floor building using SystemVerilog.
+
+The controller is designed using a Finite State Machine (FSM). It controls elevator movement, door operation, floor requests, emergency conditions, overload detection, door obstruction, and safety-door interlocking.
+
+The project is suitable for digital electronics, FPGA, HDL, and Verilog/SystemVerilog coursework.
+
+---
+
+## Features
+
+- 10-floor elevator control
+- Floor requests from 1 to 10
+- Up and down movement
+- Automatic floor detection
+- Automatic door opening
+- Door-open timer
+- Emergency stop
+- Overload protection
+- Door obstruction detection
+- Safety-door interlock
+- Reset functionality
+- FSM-based control
+- Simulation testbench
+- Simulation output monitoring
+
+---
+
+## Elevator States
+
+The controller contains five major states:
+
+| State | Description |
+|-------|-------------|
+| IDLE | Elevator is stopped and waiting for a request |
+| MOVING_UP | Elevator is moving toward a higher floor |
+| MOVING_DOWN | Elevator is moving toward a lower floor |
+| DOOR_OPEN | Elevator has reached the requested floor |
+| EMERGENCY | Elevator is stopped because of a safety condition |
+
+---
+
+## Block Diagram
+
+```text
+              +---------------------+
+              |   Floor Request     |
+              +----------+----------+
+                         |
+                         v
+              +---------------------+
+              |                     |
+              | Elevator FSM        |
+              |                     |
+              +----------+----------+
+                         |
+          +--------------+--------------+
+          |              |              |
+          v              v              v
+      Move Up         Move Down      Door Control
+          |              |              |
+          +--------------+--------------+
+                         |
+                         v
+                 +---------------+
+                 | Current Floor |
+                 +---------------+
+
+Safety Inputs:
+    Emergency Stop
+    Overload
+    Door Obstruction
+    Safety Door Interlock
+
+                         |
+                         v
+                 +---------------+
+                 |   Emergency    |
+                 |     State      |
+                 +---------------+

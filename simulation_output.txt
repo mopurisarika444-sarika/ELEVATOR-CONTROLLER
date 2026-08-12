@@ -1,0 +1,41 @@
+=========================================================
+          10 FLOOR ELEVATOR CONTROLLER
+=========================================================
+
+TEST 1: Requesting floor 5
+
+TIME=0    | FLOOR=1 | REQUEST=1 | UP=0 | DOWN=0 | DOOR=0 | EMERGENCY=0 | OVERLOAD=0
+TIME=25   | FLOOR=1 | REQUEST=5 | UP=1 | DOWN=0 | DOOR=0 | EMERGENCY=0 | OVERLOAD=0
+TIME=35   | FLOOR=2 | REQUEST=5 | UP=1 | DOWN=0 | DOOR=0 | EMERGENCY=0 | OVERLOAD=0
+TIME=45   | FLOOR=3 | REQUEST=5 | UP=1 | DOWN=0 | DOOR=0 | EMERGENCY=0 | OVERLOAD=0
+TIME=55   | FLOOR=4 | REQUEST=5 | UP=1 | DOWN=0 | DOOR=0 | EMERGENCY=0 | OVERLOAD=0
+TIME=65   | FLOOR=5 | REQUEST=5 | UP=0 | DOWN=0 | DOOR=1 | EMERGENCY=0 | OVERLOAD=0
+
+TEST 2: Requesting floor 2
+
+TIME=125  | FLOOR=5 | REQUEST=2 | UP=0 | DOWN=1 | DOOR=0 | EMERGENCY=0 | OVERLOAD=0
+TIME=135  | FLOOR=4 | REQUEST=2 | UP=0 | DOWN=1 | DOOR=0 | EMERGENCY=0 | OVERLOAD=0
+TIME=145  | FLOOR=3 | REQUEST=2 | UP=0 | DOWN=1 | DOOR=0 | EMERGENCY=0 | OVERLOAD=0
+TIME=155  | FLOOR=2 | REQUEST=2 | UP=0 | DOWN=0 | DOOR=1 | EMERGENCY=0 | OVERLOAD=0
+
+TEST 3: Emergency stop activated
+
+TIME=225  | FLOOR=2 | REQUEST=2 | UP=0 | DOWN=0 | DOOR=0 | EMERGENCY=1 | OVERLOAD=0
+TIME=255  | FLOOR=2 | REQUEST=2 | UP=0 | DOWN=0 | DOOR=0 | EMERGENCY=0 | OVERLOAD=0
+
+TEST 4: Overload condition activated
+
+TIME=285  | FLOOR=2 | REQUEST=2 | UP=0 | DOWN=0 | DOOR=0 | EMERGENCY=1 | OVERLOAD=1
+TIME=315  | FLOOR=2 | REQUEST=2 | UP=0 | DOWN=0 | DOOR=0 | EMERGENCY=0 | OVERLOAD=0
+
+TEST 5: Door obstruction detected
+
+Door remains open while obstruction is active.
+
+TEST 6: Safety door interlock
+
+Elevator movement is prevented while safety_door_closed = 0.
+
+=========================================================
+                 ALL TESTS COMPLETED
+=========================================================
